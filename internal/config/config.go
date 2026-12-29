@@ -16,7 +16,8 @@ type config struct {
 	Server struct {
 		Enable_http bool   `yaml:"enable_http" envconfig:"ENABLE_HTTP"`
 		Uds         bool   `yaml:"uds" envconfig:"UDS"`
-		Uds_path    string `yaml:"uds_path" envconfig:"UDS_PATH"`
+		Uds_type	string `yaml:"uds_type" envconfig:"UDS_TYPE"`
+		Uds_unix_path    string `yaml:"uds_unix_path" envconfig:"UDS_UNIX_PATH"`
 		Host        string `yaml:"host" envconfig:"HOST"`
 		Port        string `yaml:"port" envconfig:"PORT"`
 	} `yaml:"server"`
@@ -39,15 +40,17 @@ func LoadConfig() {
 		Server: struct {
 			Enable_http bool   "yaml:\"enable_http\" envconfig:\"ENABLE_HTTP\""
 			Uds         bool   "yaml:\"uds\" envconfig:\"UDS\""
-			Uds_path    string "yaml:\"uds_path\" envconfig:\"UDS_PATH\""
+			Uds_type	string "yaml:\"uds_type\" envconfig:\"UDS_TYPE\""
+			Uds_unix_path    string "yaml:\"uds_unix_path\" envconfig:\"UDS_UNIX_PATH\""
 			Host        string "yaml:\"host\" envconfig:\"HOST\""
 			Port        string "yaml:\"port\" envconfig:\"PORT\""
 		}{
-			Enable_http: true,
-			Uds:         true,
-			Uds_path:    "/tmp/ytproxy-go.sock",
-			Host:        "0.0.0.0",
-			Port:        "8080",
+			Enable_http: 		true,
+			Uds:         		false,
+			Uds_type:			"tcp",
+			Uds_unix_path:    	"/tmp/ytproxy-go.sock",
+			Host:        		"0.0.0.0",
+			Port:        		"8080",
 		},
 		Proxy:           "",
 		Http_client_ver: 1,
